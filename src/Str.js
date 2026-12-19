@@ -632,12 +632,14 @@ function byteLength(input, encoding = "utf8") {
  */
 function count(input, search) {
   const s = String(input);
-  if (!search) return 0;
+  // a number has no length: the search would never move forward
+  const needle = String(search ?? "");
+  if (!needle) return 0;
   let total = 0;
-  let pos = s.indexOf(search);
+  let pos = s.indexOf(needle);
   while (pos !== -1) {
     total++;
-    pos = s.indexOf(search, pos + search.length);
+    pos = s.indexOf(needle, pos + needle.length);
   }
   return total;
 }

@@ -50,7 +50,7 @@ perUser.consume("bob"); // { allowed: true, remaining: 2, resetMs: 60000 }
 | Clés | Une chaîne ou un nombre. Chaque clé a sa propre fenêtre |
 | Fenêtre | Fixe : elle commence au premier passage de la clé et dure `window`. Le passage suivant après elle en ouvre une nouvelle |
 | Passages refusés | Non comptés : une clé qui insiste repasse dès la fin de sa fenêtre |
-| `cost` | Ce que consomme le passage. Un passage qui coûte plus que ce qui reste est refusé. `0` lit l'état sans rien consommer |
+| `cost` | Ce que consomme le passage. Un passage qui coûte plus que ce qui reste est refusé. `0` lit l'état sans rien consommer, ni ouvrir de fenêtre |
 
 ```js
 const perAccount = quota.create({ limit: 100, window: "1h" });

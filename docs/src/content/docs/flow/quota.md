@@ -50,7 +50,7 @@ perUser.consume("bob"); // { allowed: true, remaining: 2, resetMs: 60000 }
 | Keys | A string or a number. Each key has its own window |
 | Window | Fixed: it starts at the key's first hit and lasts `window`. The next hit after it starts a new one |
 | Refused hits | Not counted: a key that keeps trying gets in again as soon as its window ends |
-| `cost` | What the hit uses up. A hit costing more than what remains is refused. `0` reads the state without using anything |
+| `cost` | What the hit uses up. A hit costing more than what remains is refused. `0` reads the state without using anything, or starting a window |
 
 ```js
 const perAccount = quota.create({ limit: 100, window: "1h" });

@@ -336,7 +336,7 @@ const _write = (target, content, options) => {
     }
   }
   // A name nobody can guess, created only if nothing is there ("wx"): a link planted in advance can't redirect the write.
-  const temp = `${target}.${require("node:crypto").randomBytes(8).toString("hex")}.tmp`;
+  const temp = _sibling(target, "tmp");
   /** @type {number | undefined} */
   let fd;
   let created = false;
@@ -355,6 +355,15 @@ const _write = (target, content, options) => {
     throw error;
   }
 };
+
+/**
+ * A hidden name nobody can guess, in the same folder as `path`. Not made
+ * from its name: that could go over the 255 characters a name may have.
+ * @param {string} path
+ * @param {string} extension
+ * @returns {string}
+ */
+const _sibling = (path, extension) => nodePath.join(nodePath.dirname(path), `.${require("node:crypto").randomBytes(8).toString("hex")}.${extension}`);
 
 /**
  * Does something exist at this path, a broken link included?
@@ -460,18 +469,36 @@ const _within = (child, parent) => {
 const _filesInItself = (root, dest, recursive) => (recursive ? _within(dest, root) : _sameEntry(dest, root));
 
 /**
+ * Tells whether a folder of the destination is in fact inside `root`, through
+ * a link for example: writing there would damage the source. Remembers its
+ * answers, for the many files of a same folder.
+ * @param {string} root Absolute.
+ * @returns {(folder: string) => boolean}
+ */
+const _leadsBackInto = (root) => {
+  /** @type {Map<string, boolean>} */
+  const known = new Map();
+  return (folder) => {
+    let inside = known.get(folder);
+    if (inside === undefined) known.set(folder, (inside = _within(folder, root)));
+    return inside;
+  };
+};
+
+/**
  * Copies a link as a link, never what it points to. On Windows a link to a
  * folder becomes a junction, which needs no special rights. A link that
  * can't be made is left out.
  * @param {string} from
  * @param {string} to
  * @param {boolean} overwrite
+ * @returns {boolean} `false` if it was left out.
  */
 const _copyLink = (from, to, overwrite) => {
   try {
     if (_lexists(to)) {
       // a real file or folder in the way is kept: only a link is replaced by a link
-      if (!overwrite || !fs.lstatSync(to).isSymbolicLink()) return;
+      if (!overwrite || !fs.lstatSync(to).isSymbolicLink()) return false;
       fs.unlinkSync(to);
     }
     const target = fs.readlinkSync(from);
@@ -485,8 +512,10 @@ const _copyLink = (from, to, overwrite) => {
       }
     }
     fs.symlinkSync(target, to, type);
+    return true;
   } catch {
     // left out, never followed
+    return false;
   }
 };
 
@@ -497,9 +526,20 @@ const _copyLink = (from, to, overwrite) => {
  * @param {string} src Absolute.
  * @param {string} dest Absolute.
  * @param {{ force?: boolean, errorOnExist?: boolean, preserveTimestamps?: boolean, filter?: (source: string, destination: string) => boolean }} [options]
+ * @returns {Set<string>} The links left out.
+ * @throws If a folder of the destination leads back into the source. Nothing is written there.
  */
 const _copyTree = (src, dest, options = {}) => {
   const overwrite = options.force ?? true;
+  /** @type {Set<string>} */
+  const leftOut = new Set();
+  // cpSync makes a symbolic link of a junction, which Windows refuses without special rights
+  if (process.platform === "win32" && fs.lstatSync(src).isSymbolicLink() && fs.statSync(src).isDirectory()) {
+    if (options.filter && !options.filter(src, dest)) return leftOut;
+    const kept = !overwrite && _lexists(dest);
+    if (!kept && !_copyLink(src, dest, overwrite)) throw new Error(`${dest} is in the way`);
+    return leftOut;
+  }
   fs.cpSync(src, dest, {
     recursive: true,
     dereference: false,
@@ -511,17 +551,21 @@ const _copyTree = (src, dest, options = {}) => {
       if (options.filter && !options.filter(s, d)) return false;
       // the source itself was named by the caller: only links inside it are kept as links
       if (nodePath.resolve(s) === src) return true;
-      let link;
+      let stats;
       try {
-        link = fs.lstatSync(s).isSymbolicLink();
+        stats = fs.lstatSync(s);
       } catch {
         return false;
       }
-      if (!link) return true;
-      _copyLink(s, d, overwrite);
-      return false;
+      if (stats.isSymbolicLink()) {
+        if (!_copyLink(s, d, overwrite)) leftOut.add(s);
+        return false;
+      }
+      if (stats.isDirectory() && _lexists(d) && _within(d, src)) throw new Error(`${d} leads back into ${src}`);
+      return true;
     },
   });
+  return leftOut;
 };
 
 /**
@@ -999,7 +1043,8 @@ function glob(pattern, options = {}) {
     byRoot.set(root, [...(byRoot.get(root) ?? []), p.slice(root.endsWith("/") ? root.length : root.length + 1)]);
   }
   for (const [root, rest] of byRoot) found.push(..._globIn(root, rest, options, options.absolute ?? true));
-  return found.sort();
+  // patterns with different roots can find the same file
+  return [...new Set(found)].sort();
 }
 
 /**
@@ -1011,7 +1056,11 @@ function glob(pattern, options = {}) {
  */
 const _globIn = (cwd, patterns, options, absolute) => {
   const matchers = patterns.map((p) => _globToRegExp(p, options.dot ?? false));
-  const ignores = (options.ignore ?? ["**/node_modules/**", "**/.git/**"]).map((p) => _globToRegExp(p.replace(/\\/g, "/"), true));
+  const here = cwd.replace(/\\/g, "/").replace(/\/$/, "");
+  const ignores = (options.ignore ?? ["**/node_modules/**", "**/.git/**"]).map((p) => {
+    const normalized = p.replace(/\\/g, "/");
+    return { re: _globToRegExp(normalized, true), prefix: _isAbsolutePattern(normalized) ? `${here}/` : "" };
+  });
   const type = options.type ?? "files";
   // Without "**", a pattern can't match deeper than it has parts: no need to read further down.
   let maxDepth = 0;
@@ -1047,7 +1096,7 @@ const _globIn = (cwd, patterns, options, absolute) => {
     for (const entry of entries) {
       const rel = relDir ? `${relDir}/${entry.name}` : entry.name;
       const isDir = entry.isDirectory();
-      if (ignores.some((re) => re.test(rel) || (isDir && re.test(`${rel}/`)))) continue;
+      if (ignores.some(({ re, prefix }) => re.test(prefix + rel) || (isDir && re.test(`${prefix}${rel}/`)))) continue;
       const wanted = type === "all" || (type === "folders" ? isDir : !isDir);
       if (wanted && matchers.some((re) => re.test(rel))) results.add(rel);
       if (isDir && depth + 1 < maxDepth) visit(rel, depth + 1);
@@ -1218,7 +1267,8 @@ const _blank = (path) => path === undefined || path === null || String(path).tri
  * @returns {string}
  */
 const _target = (src, dest) => {
-  const abs = _abs(dest);
+  // without its last separator: the folder itself, not its inside
+  const abs = nodePath.resolve(_abs(dest));
   if (fs.statSync(src).isDirectory()) return abs;
   let into = process.platform === "win32" ? /[\\/]$/.test(String(dest)) : String(dest).endsWith("/");
   if (!into) {
@@ -1252,7 +1302,7 @@ const _target = (src, dest) => {
  * @param {string} source A file or a folder.
  * @param {string} dest
  * @param {CopyOptions} [options]
- * @returns {boolean} `false` if the source is missing, if `source` or `dest` is empty, if the destination is the source or inside it, or if the copy failed.
+ * @returns {boolean} `false` if the source is missing, if `source` or `dest` is empty, if the destination is the source, is inside it or leads back into it through a link, or if the copy failed.
  */
 function copy(source, dest, options = {}) {
   if (_blank(source) || _blank(dest)) return false;
@@ -1284,7 +1334,7 @@ const _IN_THE_WAY = new Set(["EEXIST", "ENOTEMPTY", "EISDIR", "ENOTDIR"]);
 const _moveSome = (src, dest, overwrite, filter) => {
   /** @type {Array<[source: string, destination: string, folder: boolean]>} */
   const done = [];
-  _copyTree(src, dest, {
+  const leftOut = _copyTree(src, dest, {
     force: overwrite,
     preserveTimestamps: true,
     filter: (s, d) => {
@@ -1298,7 +1348,8 @@ const _moveSome = (src, dest, overwrite, filter) => {
   // children first, so their folders are empty when it's their turn
   for (const [s, d, folder] of done.reverse()) {
     if (!folder) {
-      if (_lexists(d)) fs.rmSync(s, { force: true });
+      // a link that couldn't be copied is nowhere else
+      if (_lexists(d) && !leftOut.has(s)) fs.rmSync(s, { force: true });
       continue;
     }
     try {
@@ -1329,7 +1380,7 @@ const _moveSome = (src, dest, overwrite, filter) => {
  * @param {string} source A file or a folder.
  * @param {string} dest
  * @param {MoveOptions} [options]
- * @returns {boolean} `false` if the source is missing, if `source` or `dest` is empty, if the destination is inside the source, if the source is a link to the destination, or if the move failed.
+ * @returns {boolean} `false` if the source is missing, if `source` or `dest` is empty, if the destination is inside the source or leads back into it through a link, if the source is a link to the destination, or if the move failed.
  */
 function move(source, dest, options = {}) {
   if (_blank(source) || _blank(dest)) return false;
@@ -1365,12 +1416,12 @@ function move(source, dest, options = {}) {
       if (!crossDevice && !(inTheWay && _lexists(target))) throw error;
     }
     // Put what's in the way aside, and back if the move fails.
-    const backup = _lexists(target) ? `${target}.${require("node:crypto").randomBytes(6).toString("hex")}.bak` : undefined;
+    const backup = _lexists(target) ? _sibling(target, "bak") : undefined;
     if (backup) _rename(target, backup);
     try {
       // another drive: copy, and delete the source once the copy is complete
-      if (crossDevice) _copyTree(src, target);
-      else _rename(src, target);
+      if (!crossDevice) _rename(src, target);
+      else if (_copyTree(src, target).size) throw new Error("Some links can't be copied to this drive");
     } catch (error) {
       // a half-made copy is ours to remove, nothing else is
       if (crossDevice) fs.rmSync(target, { recursive: true, force: true });
@@ -1991,6 +2042,15 @@ function emptyFolder(path) {
  * @returns {number | undefined} How many were copied: `0` when `dest` is the source folder or inside it.
  */
 function copyFoldersIn(options) {
+  return _copyFoldersIn(options, []);
+}
+
+/**
+ * @param {CopyFoldersOptions} options
+ * @param {string[]} skipped Gets the folders left alone, because copying them would damage the source.
+ * @returns {number | undefined}
+ */
+const _copyFoldersIn = (options, skipped) => {
   if (_blank(options.path) || _blank(options.dest)) return undefined;
   const root = _existing(options.path, "folder");
   if (!root || !options.dest) return undefined;
@@ -1998,10 +2058,16 @@ function copyFoldersIn(options) {
   if (_within(dest, root)) return 0;
   const recursive = options.recursive ?? true;
   const filter = typeof options.filter === "function" ? options.filter : () => true;
+  const leadsBack = _leadsBackInto(root);
   let copied = 0;
   for (const folder of getFoldersIn(root, recursive) ?? []) {
     if (!filter(folder)) continue;
     const target = nodePath.join(dest, nodePath.relative(root, folder));
+    // with force the target is deleted first: it must not hold the source either
+    if (options.force ? leadsBack(nodePath.dirname(target)) || _within(root, target) : leadsBack(target)) {
+      skipped.push(folder);
+      continue;
+    }
     if (options.force && fs.existsSync(target)) fs.rmSync(target, { recursive: true, force: true });
     fs.mkdirSync(target, { recursive: true });
     copied++;
@@ -2010,7 +2076,7 @@ function copyFoldersIn(options) {
     }
   }
   return copied;
-}
+};
 
 /**
  * Copies a folder. Without `recursive` or `withFiles`, only the empty
@@ -2019,7 +2085,7 @@ function copyFoldersIn(options) {
  * @deprecated Use nc.fs.copy() instead.
  *
  * @param {CopyFolderOptions} options
- * @returns {boolean | undefined} `false` when `dest` is the source folder or inside it.
+ * @returns {boolean | undefined} `false` when `dest` is the source folder or inside it, or with `force` when it holds the source.
  */
 function copyFolder(options) {
   if (_blank(options.path) || _blank(options.dest)) return undefined;
@@ -2027,10 +2093,14 @@ function copyFolder(options) {
   if (!root || !options.dest) return undefined;
   const dest = _abs(options.dest);
   if (_within(dest, root)) return false;
+  // with force the destination is deleted first: it must not hold the source
+  if (options.force && _within(root, dest)) return false;
   try {
+    const folders = options.recursive ? [root, ...(getFoldersIn(root, true) ?? [])] : [root];
+    const leadsBack = _leadsBackInto(root);
+    if (!options.force && folders.some((folder) => leadsBack(nodePath.join(dest, nodePath.relative(root, folder))))) return false;
     if (options.force && fs.existsSync(dest)) fs.rmSync(dest, { recursive: true, force: true });
     fs.mkdirSync(dest, { recursive: true });
-    const folders = options.recursive ? [root, ...(getFoldersIn(root, true) ?? [])] : [root];
     for (const folder of folders) {
       const target = nodePath.join(dest, nodePath.relative(root, folder));
       fs.mkdirSync(target, { recursive: true });
@@ -2063,10 +2133,12 @@ function copyFilesIn(options) {
   const recursive = options.recursive ?? true;
   if (_filesInItself(root, dest, recursive)) return 0;
   const filter = typeof options.filter === "function" ? options.filter : () => true;
+  const leadsBack = _leadsBackInto(root);
   let copied = 0;
   for (const file of getFilesIn(root, recursive) ?? []) {
     if (!filter(file)) continue;
     const target = nodePath.join(dest, recursive ? nodePath.relative(root, file) : nodePath.basename(file));
+    if (recursive && leadsBack(nodePath.dirname(target))) continue;
     if (options.force && fs.existsSync(target)) fs.rmSync(target, { force: true });
     fs.mkdirSync(nodePath.dirname(target), { recursive: true });
     fs.copyFileSync(file, target);
@@ -2137,10 +2209,14 @@ function moveFoldersIn(options) {
   const root = _existing(options.path, "folder");
   // the folders are deleted after the copy: they must not hold it
   if (root && options.dest && _within(_abs(options.dest), root)) return 0;
-  const copied = copyFoldersIn(options);
+  /** @type {string[]} */
+  const skipped = [];
+  const copied = _copyFoldersIn(options, skipped);
   if (copied === undefined || !root) return copied;
   const filter = typeof options.filter === "function" ? options.filter : () => true;
   for (const folder of getFoldersIn(root, options.recursive ?? true) ?? []) {
+    // what was not copied stays, and so do the folders that hold it
+    if (skipped.some((kept) => kept === folder || kept.startsWith(folder + nodePath.sep))) continue;
     if (fs.existsSync(folder) && filter(folder)) fs.rmSync(folder, { recursive: true, force: true });
   }
   return copied;
@@ -2180,10 +2256,12 @@ function moveFilesIn(options) {
   // the files are deleted after the copy: they must not be the copy
   if (_filesInItself(root, dest, recursive)) return 0;
   const filter = typeof options.filter === "function" ? options.filter : () => true;
+  const leadsBack = _leadsBackInto(root);
   let moved = 0;
   for (const file of getFilesIn(root, recursive) ?? []) {
     if (!filter(file)) continue;
     const target = nodePath.join(dest, recursive ? nodePath.relative(root, file) : nodePath.basename(file));
+    if (recursive && leadsBack(nodePath.dirname(target))) continue;
     try {
       if (options.force && fs.existsSync(target)) fs.rmSync(target, { force: true });
       fs.mkdirSync(nodePath.dirname(target), { recursive: true });

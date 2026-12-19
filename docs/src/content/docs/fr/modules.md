@@ -157,7 +157,7 @@ Voir [le guide](/essentials/is/) et [le namespace dans la référence](/referenc
 | [`nc.is.uuid(value, options?)`](/reference/is/uuid/) | Est-ce un UUID ? |
 | [`nc.is.json(value)`](/reference/is/json/) | Est-ce une chaîne contenant du JSON valide ? |
 | [`nc.is.numeric(value)`](/reference/is/numeric/) | Est-ce un nombre fini, ou une chaîne qui en représente exactement un (les espaces autour sont acceptés) ? |
-| [`nc.is.ip(value, version?)`](/reference/is/ip/) | Est-ce une adresse IP ? |
+| [`nc.is.ip(value, version?, ...args)`](/reference/is/ip/) | Est-ce une adresse IP ? |
 | [`nc.is.ipv4(value)`](/reference/is/ipv4/) | Est-ce une adresse IPv4, comme `192.168.0.1` ? |
 | [`nc.is.ipv6(value)`](/reference/is/ipv6/) | Est-ce une adresse IPv6, comme `::1` ? |
 | [`nc.is.port(value)`](/reference/is/port/) | Est-ce un port valide (0 à 65535), sous forme de nombre ou de chaîne numérique ? |

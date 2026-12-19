@@ -308,7 +308,7 @@ describe("security: atomic writes can't be redirected", () => {
     const { randomBytes } = crypto;
     crypto.randomBytes = /** @type {any} */ ((size) => Buffer.alloc(size, 7));
     try {
-      const planted = `${target}.${Buffer.alloc(8, 7).toString("hex")}.tmp`;
+      const planted = path.join(path.dirname(target), `.${Buffer.alloc(8, 7).toString("hex")}.tmp`);
       fs.linkSync(victim, planted);
       try {
         assert.equal(nc.fs.write(target, "new"), false);

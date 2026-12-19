@@ -18,8 +18,8 @@ const { CircuitOpenError } = require("./errors.js");
 
 /**
  * The state of a circuit: `"closed"` lets every call through, `"open"`
- * rejects them, `"half-open"` lets calls through to see whether the service
- * is back.
+ * rejects them, `"half-open"` lets one trial call through at a time to see
+ * whether the service is back, and rejects the others.
  * @typedef {"closed" | "open" | "half-open"} CircuitStatus
  */
 
@@ -59,6 +59,10 @@ class Circuit {
   #failures = 0;
   #successes = 0;
   #openedAt = 0;
+  // Changes each time the circuit opens or closes: a call started before says nothing about what comes after.
+  #period = 0;
+  /** @type {{ startedAt: number } | undefined} */
+  #trial;
   #failureThreshold;
   #resetTimeout;
   #successThreshold;
@@ -111,6 +115,8 @@ class Circuit {
   /**
    * Runs `fn` through the circuit and returns what it returns. While the
    * circuit is open, rejects with a `CircuitOpenError` without calling `fn`.
+   * So do the calls made while a trial is running; a trial that has not
+   * answered after `resetTimeout` no longer holds them back.
    * An error of `fn` is always thrown back to you, after being counted as a
    * failure (unless `isFailure` says otherwise).
    *
@@ -128,20 +134,31 @@ class Circuit {
    * @throws {CircuitOpenError} If the circuit is open.
    */
   async execute(fn) {
+    const now = Date.now();
     if (this.#status === "open") {
-      if (Date.now() - this.#openedAt < this.#resetTimeout) throw new CircuitOpenError();
+      if (now - this.#openedAt < this.#resetTimeout) throw new CircuitOpenError();
       this.#status = "half-open";
       this.#successes = 0;
+      this.#trial = undefined;
     }
+    /** @type {{ startedAt: number } | undefined} */
+    let trial;
+    if (this.#status === "half-open") {
+      if (this.#trial && now - this.#trial.startedAt < this.#resetTimeout) throw new CircuitOpenError();
+      trial = this.#trial = { startedAt: now };
+    }
+    const period = this.#period;
     /** @type {Awaited<T>} */
     let result;
     try {
       result = await fn();
     } catch (error) {
-      if (this.#isFailure(error)) this.#failed();
+      if (trial && this.#trial === trial) this.#trial = undefined;
+      if (this.#isFailure(error) && period === this.#period) this.#failed();
       throw error;
     }
-    this.#succeeded();
+    if (trial && this.#trial === trial) this.#trial = undefined;
+    if (period === this.#period) this.#succeeded();
     return result;
   }
 
@@ -159,18 +176,18 @@ class Circuit {
   }
 
   #open() {
-    const was = this.#status;
     this.#status = "open";
     this.#openedAt = Date.now();
-    if (was !== "open") this.#onOpen?.();
+    this.#period++;
+    this.#onOpen?.();
   }
 
   #close() {
-    const was = this.#status;
     this.#status = "closed";
     this.#failures = 0;
     this.#successes = 0;
-    if (was !== "closed") this.#onClose?.();
+    this.#period++;
+    this.#onClose?.();
   }
 }
 

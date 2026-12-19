@@ -11,32 +11,41 @@ const { types } = require("node:util");
  * @returns {string}
  */
 const stripJSONComments = (text) => {
-  let out = "";
+  /** @type {string[]} */
+  const out = [];
+  // where the last comma is in `out`, as long as only spaces and comments follow it
+  let comma = -1;
   let inString = false;
   for (let i = 0; i < text.length; i++) {
     const char = text[i];
     const next = text[i + 1];
     if (inString) {
-      out += char;
-      if (char === "\\") out += text[++i] ?? "";
+      out.push(char);
+      if (char === "\\") out.push(text[++i] ?? "");
       else if (char === '"') inString = false;
       continue;
     }
     if (char === '"') {
       inString = true;
-      out += char;
+      comma = -1;
+      out.push(char);
     } else if (char === "/" && next === "/") {
       while (i < text.length && text[i] !== "\n") i++;
-      out += "\n";
+      out.push("\n");
     } else if (char === "/" && next === "*") {
       i += 2;
       while (i < text.length && !(text[i] === "*" && text[i + 1] === "/")) i++;
       i++;
     } else {
-      out += char;
+      if (char === ",") comma = out.length;
+      else if (!/\s/.test(char)) {
+        if (comma !== -1 && (char === "}" || char === "]")) out[comma] = "";
+        comma = -1;
+      }
+      out.push(char);
     }
   }
-  return out.replace(/,(\s*[}\]])/g, "$1");
+  return out.join("");
 };
 
 /**
