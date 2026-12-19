@@ -107,7 +107,8 @@ class Quota {
     let entry = this.#windows.get(key);
     if (!entry || now >= entry.resetAt) {
       entry = { count: 0, resetAt: now + this.#windowMs };
-      this.#windows.set(key, entry);
+      // Only a hit that counts starts a window: not a read (a cost of 0), nor a refused hit.
+      if (cost > 0 && cost <= this.#limit) this.#windows.set(key, entry);
     }
     const resetMs = entry.resetAt - now;
     if (entry.count + cost > this.#limit) {

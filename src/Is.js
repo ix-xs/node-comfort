@@ -716,7 +716,8 @@ function isNumeric(value) {
 function isIP(value, version) {
   if (typeof value !== "string") return false;
   const detected = (_net ??= require("node:net")).isIP(value);
-  return version === undefined ? detected !== 0 : detected === version;
+  // given to filter() or some(), it gets an index there, not a version
+  return version === undefined || arguments.length > 2 ? detected !== 0 : detected === version;
 }
 
 /**

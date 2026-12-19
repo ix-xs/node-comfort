@@ -140,8 +140,12 @@ class Emitter {
    * @returns {(() => void) & Disposable} Removes the listener if it hasn't run yet. With `using`, at the end of the block.
    */
   once(event, listener, options) {
+    let fired = false;
     /** @type {_StoredListener} */
     const wrapper = (...args) => {
+      // an emit() already under way may still hold it
+      if (fired) return undefined;
+      fired = true;
       off();
       return listener(.../** @type {Events[K]} */ (args));
     };

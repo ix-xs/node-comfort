@@ -693,7 +693,7 @@ function rateLimit(max, interval) {
   const starts = [];
   /** @type {_Fifo<() => void>} */
   const waiting = new _Fifo();
-  /** @type {NodeJS.Timeout | undefined} */
+  /** @type {(() => void) | undefined} Cancels the next pump, if there's one. */
   let timer;
 
   const pump = () => {
@@ -702,7 +702,7 @@ function rateLimit(max, interval) {
       const now = Date.now();
       while (starts.length && now - starts[0] >= windowMs) starts.shift();
       if (starts.length >= perWindow) {
-        timer = setTimeout(pump, Math.max(1, starts[0] + windowMs - now));
+        timer = setLongTimeout(pump, Math.max(1, starts[0] + windowMs - now));
         return;
       }
       starts.push(now);
@@ -737,7 +737,7 @@ function rateLimit(max, interval) {
       value: () => {
         waiting.clear();
         // Nothing left to start: the timer would only keep the process alive.
-        clearTimeout(timer);
+        timer?.();
         timer = undefined;
       },
     },
@@ -882,28 +882,36 @@ function queue(options = {}) {
  */
 function mutex() {
   const limiter = limit(1);
-  let locked = false;
+  // Who holds it and who waits for it, counted at once: two calls in a row must see each other.
+  let claims = 0;
   return {
-    run: (fn) => limiter(async () => {
-      locked = true;
-      try {
-        return await fn();
-      } finally {
-        locked = false;
-      }
-    }),
-    lock: () =>
-      new Promise((resolveLock) => {
+    run: (fn) => {
+      claims++;
+      return limiter(async () => {
+        try {
+          return await fn();
+        } finally {
+          claims--;
+        }
+      });
+    },
+    lock: () => {
+      claims++;
+      return new Promise((resolveLock) => {
         void limiter(() => new Promise((release) => {
-          locked = true;
+          let released = false;
           resolveLock(() => {
-            locked = false;
+            // a second call must not free the next holder
+            if (released) return;
+            released = true;
+            claims--;
             release(undefined);
           });
         }));
-      }),
+      });
+    },
     get isLocked() {
-      return locked;
+      return claims > 0;
     },
   };
 }
@@ -1000,15 +1008,26 @@ async function poll(fn, options = {}) {
   const deadline = limitMs === undefined ? Infinity : Date.now() + limitMs;
   /** @type {unknown} */
   let lastError;
+  const expired = Symbol("expired");
   for (;;) {
     if (options.signal?.aborted) throw new AbortError(undefined, { cause: options.signal.reason });
+    /** @type {() => void} */
+    let cancel = () => {};
     try {
-      const value = await fn();
-      if (value) return /** @type {NonNullable<Awaited<T>>} */ (value);
-      lastError = undefined;
+      const attempt = (async () => fn())();
+      // A try that never answers must not outlive the timeout.
+      const late = new Promise((resolve) => {
+        cancel = setLongTimeout(() => resolve(expired), Math.max(0, deadline - Date.now()));
+      });
+      const value = await abortable(Promise.race([attempt, late]), options.signal);
+      if (value && value !== expired) return /** @type {NonNullable<Awaited<T>>} */ (value);
+      if (value !== expired) lastError = undefined;
     } catch (error) {
+      if (options.signal?.aborted) throw new AbortError(undefined, { cause: options.signal.reason });
       // Not ready yet. Kept, so a timeout can say why.
       lastError = error;
+    } finally {
+      cancel();
     }
     const remaining = deadline - Date.now();
     if (remaining <= 0) throw new TimeoutError(`poll() timed out after ${limitMs}ms`, { timeout: limitMs, cause: lastError });
@@ -1032,7 +1051,11 @@ async function poll(fn, options = {}) {
  */
 function abortable(promise, signal) {
   if (!signal) return /** @type {Promise<Awaited<T>>} */ (Promise.resolve(promise));
-  if (signal.aborted) return Promise.reject(new AbortError(undefined, { cause: signal.reason }));
+  if (signal.aborted) {
+    // nobody will wait for it any more: its own error must not stop the process
+    Promise.resolve(promise).catch(() => {});
+    return Promise.reject(new AbortError(undefined, { cause: signal.reason }));
+  }
   return new Promise((resolve, reject) => {
     const onAbort = () => reject(new AbortError(undefined, { cause: signal.reason }));
     signal.addEventListener("abort", onAbort, { once: true });
@@ -1087,10 +1110,10 @@ function when(predicate, payload = {}, options = {}) {
   const max = options.max ?? null;
   /** @type {Record<"trigger" | "error" | "timeout", Set<Function>>} */
   const listeners = { trigger: new Set(), error: new Set(), timeout: new Set() };
-  /** @type {NodeJS.Timeout | undefined} */
-  let timer;
-  /** @type {NodeJS.Timeout | undefined} */
-  let timeoutTimer;
+  /** @type {(() => void) | undefined} */
+  let cancelTick;
+  /** @type {(() => void) | undefined} */
+  let cancelTimeout;
   let stopped = false;
   let started = false;
   let count = 0;
@@ -1107,8 +1130,8 @@ function when(predicate, payload = {}, options = {}) {
   };
   const halt = () => {
     stopped = true;
-    clearTimeout(timer);
-    clearTimeout(timeoutTimer);
+    cancelTick?.();
+    cancelTimeout?.();
     signal?.removeEventListener("abort", halt);
   };
   if (signal?.aborted) stopped = true;
@@ -1124,9 +1147,10 @@ function when(predicate, payload = {}, options = {}) {
         if (max !== null && count >= max) return halt();
       }
     } catch (error) {
+      if (stopped) return;
       emit("error", error);
     }
-    if (!stopped) timer = setTimeout(tick, interval);
+    if (!stopped) cancelTick = setLongTimeout(tick, interval);
   };
 
   /** @type {WhenTask} */
@@ -1134,9 +1158,9 @@ function when(predicate, payload = {}, options = {}) {
     start() {
       if (stopped || started) return task;
       started = true;
-      timer = setTimeout(tick, 0);
+      cancelTick = setLongTimeout(tick, 0);
       if (timeout !== null) {
-        timeoutTimer = setTimeout(() => {
+        cancelTimeout = setLongTimeout(() => {
           if (stopped) return;
           emit("timeout", payload);
           halt();

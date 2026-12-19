@@ -191,14 +191,16 @@ function throttle(fn, interval, options = {}) {
       clearTimeout(timer);
       timer = undefined;
       last = now;
-      fn.apply(lastThis, lastArgs);
+      // forgotten first: fn may call the throttled function again
       lastArgs = undefined;
+      fn.apply(this, args);
     } else if (trailing && timer === undefined) {
       timer = setTimeout(() => {
         last = leading ? Date.now() : 0;
         timer = undefined;
-        if (lastArgs) fn.apply(lastThis, lastArgs);
+        const pending = lastArgs;
         lastArgs = undefined;
+        if (pending) fn.apply(lastThis, pending);
       }, remaining);
     }
   };

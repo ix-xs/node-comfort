@@ -49,7 +49,7 @@
   "A logger with the same settings and a nested scope. Its `fields` are added to the parent's.": "Un logger avec les mêmes réglages et une portée imbriquée. Ses `fields` s'ajoutent à ceux du parent.",
   "Changes the minimum level.": "Change le niveau minimal.",
   "Would this level be printed? Skip expensive debug output when it wouldn't.": "Ce niveau serait-il affiché ? Évitez une sortie de débogage coûteuse quand ce n'est pas le cas.",
-  "Hide messages below this level. Defaults to `LOG_LEVEL`, else `\"info\"`.": "Masque les messages en dessous de ce niveau. Par défaut : `LOG_LEVEL`, sinon `\"info\"`.",
+  "Hide messages below this level. Defaults to `LOG_LEVEL`, else `\"info\"`, also when the level is unknown.": "Masque les messages en dessous de ce niveau. Par défaut : `LOG_LEVEL`, sinon `\"info\"`, aussi quand le niveau est inconnu.",
   "Shown before each message, like `[db]`. Child loggers extend it (`db:pool`).": "Affichée avant chaque message, comme `[db]`. Les loggers enfants la prolongent (`db:pool`).",
   "`true` shows `[HH:mm:ss]`, `false` hides it, a string is a `time.format` pattern. Defaults to `true`.": "`true` affiche `[HH:mm:ss]`, `false` le masque, une chaîne est un motif `time.format`. Par défaut : `true`.",
   "`\"json\"` writes one object per line, for log collectors. Defaults to `LOG_FORMAT`, else `\"pretty\"`.": "`\"json\"` écrit un objet par ligne, pour les collecteurs de logs. Par défaut : `LOG_FORMAT`, sinon `\"pretty\"`.",

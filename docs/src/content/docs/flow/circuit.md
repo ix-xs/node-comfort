@@ -36,9 +36,9 @@ A circuit decides whether a call may run, from the failures before it. To space 
 | --- | --- | --- |
 | `"closed"` | Runs `fn` | `"open"` after `failureThreshold` failures in a row. A success puts the count back to zero |
 | `"open"` | Rejects with a `CircuitOpenError`, without running `fn` | `"half-open"` on the first call after `resetTimeout` |
-| `"half-open"` | Runs `fn` | `"closed"` after `successThreshold` successes, `"open"` again on a failure |
+| `"half-open"` | Runs `fn`, one call at a time: the trial. Rejects the others with a `CircuitOpenError` | `"closed"` after `successThreshold` successes, `"open"` again on a failure |
 
-`status` stays `"open"` until a call comes after `resetTimeout`: the trial is that call. Reopening starts the pause again.
+`status` stays `"open"` until a call comes after `resetTimeout`: the trial is that call. Reopening starts the pause again. A trial that has not answered after `resetTimeout` no longer holds the others back. Calls started before the circuit opened still return their result, but don't count.
 
 ```js
 const search = circuit.create({ failureThreshold: 2, resetTimeout: "10s" });

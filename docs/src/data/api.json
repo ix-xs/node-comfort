@@ -1,7 +1,7 @@
 {
  "package": {
   "name": "@ix-xs/node-comfort",
-  "version": "3.1.0"
+  "version": "3.1.1"
  },
  "groups": [
   {
@@ -1529,7 +1529,7 @@
    "ref": "logger/log",
    "title": "nc.logger.log",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Logger.js#L751",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Logger.js#L758",
    "overloads": [
     {
      "code": [
@@ -1581,7 +1581,7 @@
    "ref": "logger/trace",
    "title": "nc.logger.trace",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Logger.js#L762",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Logger.js#L769",
    "overloads": [
     {
      "code": [
@@ -1630,7 +1630,7 @@
    "ref": "logger/debug",
    "title": "nc.logger.debug",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Logger.js#L777",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Logger.js#L784",
    "overloads": [
     {
      "code": [
@@ -1682,7 +1682,7 @@
    "ref": "logger/info",
    "title": "nc.logger.info",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Logger.js#L791",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Logger.js#L798",
    "overloads": [
     {
      "code": [
@@ -1734,7 +1734,7 @@
    "ref": "logger/success",
    "title": "nc.logger.success",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Logger.js#L805",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Logger.js#L812",
    "overloads": [
     {
      "code": [
@@ -1786,7 +1786,7 @@
    "ref": "logger/warn",
    "title": "nc.logger.warn",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Logger.js#L816",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Logger.js#L823",
    "overloads": [
     {
      "code": [
@@ -1835,7 +1835,7 @@
    "ref": "logger/error",
    "title": "nc.logger.error",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Logger.js#L831",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Logger.js#L838",
    "overloads": [
     {
      "code": [
@@ -1887,7 +1887,7 @@
    "ref": "logger/fatal",
    "title": "nc.logger.fatal",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Logger.js#L843",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Logger.js#L850",
    "overloads": [
     {
      "code": [
@@ -1936,7 +1936,7 @@
    "ref": "logger/group",
    "title": "nc.logger.group",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Logger.js#L859",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Logger.js#L866",
    "overloads": [
     {
      "code": [
@@ -1988,7 +1988,7 @@
    "ref": "logger/group-end",
    "title": "nc.logger.groupEnd",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Logger.js#L869",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Logger.js#L876",
    "overloads": [
     {
      "code": [
@@ -2026,7 +2026,7 @@
    "ref": "logger/time-start",
    "title": "nc.logger.timeStart",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Logger.js#L885",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Logger.js#L892",
    "overloads": [
     {
      "code": [
@@ -2079,7 +2079,7 @@
    "ref": "logger/time-end",
    "title": "nc.logger.timeEnd",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Logger.js#L896",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Logger.js#L903",
    "overloads": [
     {
      "code": [
@@ -2129,7 +2129,7 @@
    "ref": "logger/table",
    "title": "nc.logger.table",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Logger.js#L911",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Logger.js#L918",
    "overloads": [
     {
      "code": [
@@ -2219,7 +2219,7 @@
    "ref": "logger/box",
    "title": "nc.logger.box",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Logger.js#L926",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Logger.js#L933",
    "overloads": [
     {
      "code": [
@@ -2291,7 +2291,7 @@
    "ref": "logger/divider",
    "title": "nc.logger.divider",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Logger.js#L937",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Logger.js#L944",
    "overloads": [
     {
      "code": [
@@ -2340,7 +2340,7 @@
    "ref": "logger/set-level",
    "title": "nc.logger.setLevel",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Logger.js#L953",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Logger.js#L960",
    "overloads": [
     {
      "code": [
@@ -2413,7 +2413,7 @@
    "ref": "logger/get-level",
    "title": "nc.logger.getLevel",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Logger.js#L963",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Logger.js#L970",
    "overloads": [
     {
      "code": [
@@ -2448,7 +2448,7 @@
    "ref": "logger/is-level-enabled",
    "title": "nc.logger.isLevelEnabled",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Logger.js#L977",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Logger.js#L984",
    "overloads": [
     {
      "code": [
@@ -2499,7 +2499,7 @@
    "ref": "logger/configure",
    "title": "nc.logger.configure",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Logger.js#L991",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Logger.js#L998",
    "overloads": [
     {
      "code": [
@@ -2562,7 +2562,7 @@
    "ref": "logger/create",
    "title": "nc.logger.create",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Logger.js#L729",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Logger.js#L736",
    "overloads": [
     {
      "code": [
@@ -3402,7 +3402,7 @@
       ]
      ],
      "optional": true,
-     "text": "Hide messages below this level. Defaults to `LOG_LEVEL`, else `\"info\"`."
+     "text": "Hide messages below this level. Defaults to `LOG_LEVEL`, else `\"info\"`, also when the level is unknown."
     },
     {
      "name": "scope",
@@ -3692,7 +3692,7 @@
    "ref": "fs/read",
    "title": "nc.fs.read",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/FS.js#L679",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/FS.js#L723",
    "overloads": [
     {
      "code": [
@@ -3790,7 +3790,7 @@
    "ref": "fs/read-json",
    "title": "nc.fs.readJSON",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/FS.js#L703",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/FS.js#L747",
    "overloads": [
     {
      "code": [
@@ -3859,7 +3859,7 @@
    "ref": "fs/read-lines",
    "title": "nc.fs.readLines",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/FS.js#L723",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/FS.js#L767",
    "overloads": [
     {
      "code": [
@@ -3899,7 +3899,7 @@
    "ref": "fs/write",
    "title": "nc.fs.write",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/FS.js#L745",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/FS.js#L789",
    "overloads": [
     {
      "code": [
@@ -3986,7 +3986,7 @@
    "ref": "fs/write-json",
    "title": "nc.fs.writeJSON",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/FS.js#L765",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/FS.js#L809",
    "overloads": [
     {
      "code": [
@@ -4055,7 +4055,7 @@
    "ref": "fs/append",
    "title": "nc.fs.append",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/FS.js#L786",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/FS.js#L830",
    "overloads": [
     {
      "code": [
@@ -4118,7 +4118,7 @@
    "ref": "fs/exists",
    "title": "nc.fs.exists",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/FS.js#L814",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/FS.js#L858",
    "overloads": [
     {
      "code": [
@@ -4157,7 +4157,7 @@
    "ref": "fs/is-file",
    "title": "nc.fs.isFile",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/FS.js#L827",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/FS.js#L871",
    "overloads": [
     {
      "code": [
@@ -4196,7 +4196,7 @@
    "ref": "fs/is-folder",
    "title": "nc.fs.isFolder",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/FS.js#L840",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/FS.js#L884",
    "overloads": [
     {
      "code": [
@@ -4235,7 +4235,7 @@
    "ref": "fs/stat",
    "title": "nc.fs.stat",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/FS.js#L853",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/FS.js#L897",
    "overloads": [
     {
      "code": [
@@ -4275,7 +4275,7 @@
    "ref": "fs/size",
    "title": "nc.fs.size",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/FS.js#L890",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/FS.js#L934",
    "overloads": [
     {
      "code": [
@@ -4315,7 +4315,7 @@
    "ref": "fs/hash",
    "title": "nc.fs.hash",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/FS.js#L913",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/FS.js#L957",
    "overloads": [
     {
      "code": [
@@ -4385,7 +4385,7 @@
    "ref": "fs/list",
    "title": "nc.fs.list",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/FS.js#L962",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/FS.js#L1006",
    "overloads": [
     {
      "code": [
@@ -4448,7 +4448,7 @@
    "ref": "fs/glob",
    "title": "nc.fs.glob",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/FS.js#L988",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/FS.js#L1032",
    "overloads": [
     {
      "code": [
@@ -4510,7 +4510,7 @@
    "ref": "fs/find",
    "title": "nc.fs.find",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/FS.js#L1072",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/FS.js#L1121",
    "overloads": [
     {
      "code": [
@@ -4571,7 +4571,7 @@
    "ref": "fs/find-up",
    "title": "nc.fs.findUp",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/FS.js#L1115",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/FS.js#L1164",
    "overloads": [
     {
      "code": [
@@ -4651,7 +4651,7 @@
    "ref": "fs/ensure-file",
    "title": "nc.fs.ensureFile",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/FS.js#L1154",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/FS.js#L1203",
    "overloads": [
     {
      "code": [
@@ -4703,7 +4703,7 @@
    "ref": "fs/ensure-folder",
    "title": "nc.fs.ensureFolder",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/FS.js#L1174",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/FS.js#L1223",
    "overloads": [
     {
      "code": [
@@ -4755,7 +4755,7 @@
    "ref": "fs/touch",
    "title": "nc.fs.touch",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/FS.js#L1190",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/FS.js#L1239",
    "overloads": [
     {
      "code": [
@@ -4795,7 +4795,7 @@
    "ref": "fs/copy",
    "title": "nc.fs.copy",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/FS.js#L1257",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/FS.js#L1307",
    "overloads": [
     {
      "code": [
@@ -4849,7 +4849,7 @@
         "boolean"
        ]
       ],
-      "text": "`false` if the source is missing, if `source` or `dest` is empty, if the destination is the source or inside it, or if the copy failed."
+      "text": "`false` if the source is missing, if `source` or `dest` is empty, if the destination is the source, is inside it or leads back into it through a link, or if the copy failed."
      }
     }
    ],
@@ -4865,7 +4865,7 @@
    "ref": "fs/move",
    "title": "nc.fs.move",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/FS.js#L1334",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/FS.js#L1385",
    "overloads": [
     {
      "code": [
@@ -4919,7 +4919,7 @@
         "boolean"
        ]
       ],
-      "text": "`false` if the source is missing, if `source` or `dest` is empty, if the destination is inside the source, if the source is a link to the destination, or if the move failed."
+      "text": "`false` if the source is missing, if `source` or `dest` is empty, if the destination is inside the source or leads back into it through a link, if the source is a link to the destination, or if the move failed."
      }
     }
    ],
@@ -4935,7 +4935,7 @@
    "ref": "fs/remove",
    "title": "nc.fs.remove",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/FS.js#L1423",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/FS.js#L1474",
    "overloads": [
     {
      "code": [
@@ -4997,7 +4997,7 @@
    "ref": "fs/resolve",
    "title": "nc.fs.resolve",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/FS.js#L1465",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/FS.js#L1516",
    "overloads": [
     {
      "code": [
@@ -5038,7 +5038,7 @@
    "ref": "fs/temp",
    "title": "nc.fs.temp",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/FS.js#L1479",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/FS.js#L1530",
    "overloads": [
     {
      "code": [
@@ -5080,7 +5080,7 @@
    "ref": "fs/sanitize-filename",
    "title": "nc.fs.sanitizeFilename",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/FS.js#L1510",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/FS.js#L1561",
    "overloads": [
     {
      "code": [
@@ -5140,7 +5140,7 @@
    "ref": "fs/watch",
    "title": "nc.fs.watch",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/FS.js#L1565",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/FS.js#L1616",
    "overloads": [
     {
      "code": [
@@ -7661,7 +7661,7 @@
    "ref": "is/array",
    "title": "nc.is.array",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1147",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1148",
    "overloads": [
     {
      "code": [
@@ -7700,7 +7700,7 @@
    "ref": "is/number",
    "title": "nc.is.number",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1148",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1149",
    "overloads": [
     {
      "code": [
@@ -7739,7 +7739,7 @@
    "ref": "is/finite",
    "title": "nc.is.finite",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1149",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1150",
    "overloads": [
     {
      "code": [
@@ -7778,7 +7778,7 @@
    "ref": "is/integer",
    "title": "nc.is.integer",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1150",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1151",
    "overloads": [
     {
      "code": [
@@ -7817,7 +7817,7 @@
    "ref": "is/safe-integer",
    "title": "nc.is.safeInteger",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1151",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1152",
    "overloads": [
     {
      "code": [
@@ -7856,7 +7856,7 @@
    "ref": "is/float",
    "title": "nc.is.float",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1152",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1153",
    "overloads": [
     {
      "code": [
@@ -7895,7 +7895,7 @@
    "ref": "is/positive",
    "title": "nc.is.positive",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1153",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1154",
    "overloads": [
     {
      "code": [
@@ -7934,7 +7934,7 @@
    "ref": "is/negative",
    "title": "nc.is.negative",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1154",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1155",
    "overloads": [
     {
      "code": [
@@ -7973,7 +7973,7 @@
    "ref": "is/boolean",
    "title": "nc.is.boolean",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1155",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1156",
    "overloads": [
     {
      "code": [
@@ -8012,7 +8012,7 @@
    "ref": "is/string",
    "title": "nc.is.string",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1156",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1157",
    "overloads": [
     {
      "code": [
@@ -8051,7 +8051,7 @@
    "ref": "is/symbol",
    "title": "nc.is.symbol",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1157",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1158",
    "overloads": [
     {
      "code": [
@@ -8087,7 +8087,7 @@
    "ref": "is/big-int",
    "title": "nc.is.bigInt",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1158",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1159",
    "overloads": [
     {
      "code": [
@@ -8126,7 +8126,7 @@
    "ref": "is/undefined",
    "title": "nc.is.undefined",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1159",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1160",
    "overloads": [
     {
      "code": [
@@ -8162,7 +8162,7 @@
    "ref": "is/null",
    "title": "nc.is.null",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1160",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1161",
    "overloads": [
     {
      "code": [
@@ -8198,7 +8198,7 @@
    "ref": "is/nil",
    "title": "nc.is.nil",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1161",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1162",
    "overloads": [
     {
      "code": [
@@ -8237,7 +8237,7 @@
    "ref": "is/defined",
    "title": "nc.is.defined",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1162",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1163",
    "overloads": [
     {
      "code": [
@@ -8294,7 +8294,7 @@
    "ref": "is/primitive",
    "title": "nc.is.primitive",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1163",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1164",
    "overloads": [
     {
      "code": [
@@ -8342,7 +8342,7 @@
    "ref": "is/function",
    "title": "nc.is.function",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1164",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1165",
    "overloads": [
     {
      "code": [
@@ -8378,7 +8378,7 @@
    "ref": "is/async-function",
    "title": "nc.is.asyncFunction",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1165",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1166",
    "overloads": [
     {
      "code": [
@@ -8435,7 +8435,7 @@
    "ref": "is/generator-function",
    "title": "nc.is.generatorFunction",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1166",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1167",
    "overloads": [
     {
      "code": [
@@ -8471,7 +8471,7 @@
    "ref": "is/generator",
    "title": "nc.is.generator",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1167",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1168",
    "overloads": [
     {
      "code": [
@@ -8507,7 +8507,7 @@
    "ref": "is/class",
    "title": "nc.is.class",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1168",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1169",
    "overloads": [
     {
      "code": [
@@ -8546,7 +8546,7 @@
    "ref": "is/object",
    "title": "nc.is.object",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1169",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1170",
    "overloads": [
     {
      "code": [
@@ -8582,7 +8582,7 @@
    "ref": "is/plain-object",
    "title": "nc.is.plainObject",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1170",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1171",
    "overloads": [
     {
      "code": [
@@ -8639,7 +8639,7 @@
    "ref": "is/promise",
    "title": "nc.is.promise",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1171",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1172",
    "overloads": [
     {
      "code": [
@@ -8675,7 +8675,7 @@
    "ref": "is/reg-exp",
    "title": "nc.is.regExp",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1172",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1173",
    "overloads": [
     {
      "code": [
@@ -8723,7 +8723,7 @@
    "ref": "is/date",
    "title": "nc.is.date",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1173",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1174",
    "overloads": [
     {
      "code": [
@@ -8771,7 +8771,7 @@
    "ref": "is/valid-date",
    "title": "nc.is.validDate",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1174",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1175",
    "overloads": [
     {
      "code": [
@@ -8822,7 +8822,7 @@
    "ref": "is/map",
    "title": "nc.is.map",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1175",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1176",
    "overloads": [
     {
      "code": [
@@ -8876,7 +8876,7 @@
    "ref": "is/set",
    "title": "nc.is.set",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1176",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1177",
    "overloads": [
     {
      "code": [
@@ -8930,7 +8930,7 @@
    "ref": "is/weak-map",
    "title": "nc.is.weakMap",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1177",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1178",
    "overloads": [
     {
      "code": [
@@ -8966,7 +8966,7 @@
    "ref": "is/weak-set",
    "title": "nc.is.weakSet",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1178",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1179",
    "overloads": [
     {
      "code": [
@@ -9002,7 +9002,7 @@
    "ref": "is/iterable",
    "title": "nc.is.iterable",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1179",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1180",
    "overloads": [
     {
      "code": [
@@ -9038,7 +9038,7 @@
    "ref": "is/async-iterable",
    "title": "nc.is.asyncIterable",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1180",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1181",
    "overloads": [
     {
      "code": [
@@ -9074,7 +9074,7 @@
    "ref": "is/buffer",
    "title": "nc.is.buffer",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1181",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1182",
    "overloads": [
     {
      "code": [
@@ -9122,7 +9122,7 @@
    "ref": "is/typed-array",
    "title": "nc.is.typedArray",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1182",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1183",
    "overloads": [
     {
      "code": [
@@ -9170,7 +9170,7 @@
    "ref": "is/error",
    "title": "nc.is.error",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1183",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1184",
    "overloads": [
     {
      "code": [
@@ -9218,7 +9218,7 @@
    "ref": "is/empty",
    "title": "nc.is.empty",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1184",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1185",
    "overloads": [
     {
      "code": [
@@ -9257,7 +9257,7 @@
    "ref": "is/blank",
    "title": "nc.is.blank",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1185",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1186",
    "overloads": [
     {
      "code": [
@@ -9296,7 +9296,7 @@
    "ref": "is/array-of",
    "title": "nc.is.arrayOf",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1186",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1187",
    "overloads": [
     {
      "code": [
@@ -9344,7 +9344,7 @@
    "ref": "is/one-of",
    "title": "nc.is.oneOf",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1187",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1188",
    "overloads": [
     {
      "code": [
@@ -9391,7 +9391,7 @@
    "ref": "is/email",
    "title": "nc.is.email",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1188",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1189",
    "overloads": [
     {
      "code": [
@@ -9430,7 +9430,7 @@
    "ref": "is/url",
    "title": "nc.is.url",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1189",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1190",
    "overloads": [
     {
      "code": [
@@ -9490,7 +9490,7 @@
    "ref": "is/uuid",
    "title": "nc.is.uuid",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1190",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1191",
    "overloads": [
     {
      "code": [
@@ -9550,7 +9550,7 @@
    "ref": "is/json",
    "title": "nc.is.json",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1191",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1192",
    "overloads": [
     {
      "code": [
@@ -9589,7 +9589,7 @@
    "ref": "is/numeric",
    "title": "nc.is.numeric",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1192",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1193",
    "overloads": [
     {
      "code": [
@@ -9628,12 +9628,12 @@
    "ref": "is/ip",
    "title": "nc.is.ip",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1193",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1194",
    "overloads": [
     {
      "code": [
       [
-       "ip(value: unknown, version?: 4|6): value is string"
+       "ip(value: unknown, version?: 4|6, ...args: any[]): value is string"
       ]
      ],
      "params": [
@@ -9654,6 +9654,15 @@
        ],
        "optional": true,
        "text": "Only accept IPv4 or IPv6."
+      },
+      {
+       "name": "args",
+       "type": [
+        [
+         "any[]"
+        ]
+       ],
+       "rest": true
       }
      ],
      "returns": {
@@ -9677,7 +9686,7 @@
    "ref": "is/ipv4",
    "title": "nc.is.ipv4",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1194",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1195",
    "overloads": [
     {
      "code": [
@@ -9713,7 +9722,7 @@
    "ref": "is/ipv6",
    "title": "nc.is.ipv6",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1195",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1196",
    "overloads": [
     {
      "code": [
@@ -9749,7 +9758,7 @@
    "ref": "is/port",
    "title": "nc.is.port",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1196",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1197",
    "overloads": [
     {
      "code": [
@@ -9788,7 +9797,7 @@
    "ref": "is/hex",
    "title": "nc.is.hex",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1197",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1198",
    "overloads": [
     {
      "code": [
@@ -9824,7 +9833,7 @@
    "ref": "is/hex-color",
    "title": "nc.is.hexColor",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1198",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1199",
    "overloads": [
     {
      "code": [
@@ -9863,7 +9872,7 @@
    "ref": "is/base64",
    "title": "nc.is.base64",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1199",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1200",
    "overloads": [
     {
      "code": [
@@ -9923,7 +9932,7 @@
    "ref": "is/semver",
    "title": "nc.is.semver",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1200",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1201",
    "overloads": [
     {
      "code": [
@@ -9962,7 +9971,7 @@
    "ref": "is/iso-date",
    "title": "nc.is.isoDate",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1201",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1202",
    "overloads": [
     {
      "code": [
@@ -10001,7 +10010,7 @@
    "ref": "is/slug",
    "title": "nc.is.slug",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1202",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1203",
    "overloads": [
     {
      "code": [
@@ -10037,7 +10046,7 @@
    "ref": "is/alpha",
    "title": "nc.is.alpha",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1203",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1204",
    "overloads": [
     {
      "code": [
@@ -10076,7 +10085,7 @@
    "ref": "is/alphanumeric",
    "title": "nc.is.alphanumeric",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1204",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1205",
    "overloads": [
     {
      "code": [
@@ -10112,7 +10121,7 @@
    "ref": "is/credit-card",
    "title": "nc.is.creditCard",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1205",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1206",
    "overloads": [
     {
      "code": [
@@ -10151,7 +10160,7 @@
    "ref": "is/jwt",
    "title": "nc.is.jwt",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1206",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1207",
    "overloads": [
     {
      "code": [
@@ -10187,7 +10196,7 @@
    "ref": "is/hostname",
    "title": "nc.is.hostname",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1207",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1208",
    "overloads": [
     {
      "code": [
@@ -10247,7 +10256,7 @@
    "ref": "is/mac-address",
    "title": "nc.is.macAddress",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1208",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1209",
    "overloads": [
     {
      "code": [
@@ -10286,7 +10295,7 @@
    "ref": "is/iban",
    "title": "nc.is.iban",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1209",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1210",
    "overloads": [
     {
      "code": [
@@ -10325,7 +10334,7 @@
    "ref": "is/e164",
    "title": "nc.is.e164",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1210",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1211",
    "overloads": [
     {
      "code": [
@@ -10364,7 +10373,7 @@
    "ref": "is/object-id",
    "title": "nc.is.objectId",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1211",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1212",
    "overloads": [
     {
      "code": [
@@ -10403,7 +10412,7 @@
    "ref": "is/ulid",
    "title": "nc.is.ulid",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1212",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1213",
    "overloads": [
     {
      "code": [
@@ -10442,7 +10451,7 @@
    "ref": "is/data-url",
    "title": "nc.is.dataUrl",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1213",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1214",
    "overloads": [
     {
      "code": [
@@ -10502,7 +10511,7 @@
    "ref": "is/mime-type",
    "title": "nc.is.mimeType",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1214",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1215",
    "overloads": [
     {
      "code": [
@@ -10541,7 +10550,7 @@
    "ref": "is/time-zone",
    "title": "nc.is.timeZone",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1215",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1216",
    "overloads": [
     {
      "code": [
@@ -10580,7 +10589,7 @@
    "ref": "is/locale",
    "title": "nc.is.locale",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1216",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1217",
    "overloads": [
     {
      "code": [
@@ -10619,7 +10628,7 @@
    "ref": "is/cron",
    "title": "nc.is.cron",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1217",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1218",
    "overloads": [
     {
      "code": [
@@ -10658,7 +10667,7 @@
    "ref": "is/ascii",
    "title": "nc.is.ascii",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1218",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Is.js#L1219",
    "overloads": [
     {
      "code": [
@@ -14215,7 +14224,7 @@
    "ref": "str/truncate",
    "title": "nc.str.truncate",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Str.js#L658",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Str.js#L660",
    "overloads": [
     {
      "code": [
@@ -14284,7 +14293,7 @@
    "ref": "str/chunk",
    "title": "nc.str.chunk",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Str.js#L693",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Str.js#L695",
    "overloads": [
     {
      "code": [
@@ -14331,7 +14340,7 @@
    "ref": "str/between",
    "title": "nc.str.between",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Str.js#L720",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Str.js#L722",
    "overloads": [
     {
      "code": [
@@ -14386,7 +14395,7 @@
    "ref": "str/split-once",
    "title": "nc.str.splitOnce",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Str.js#L739",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Str.js#L741",
    "overloads": [
     {
      "code": [
@@ -14433,7 +14442,7 @@
    "ref": "str/lines",
    "title": "nc.str.lines",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Str.js#L754",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Str.js#L756",
    "overloads": [
     {
      "code": [
@@ -14472,7 +14481,7 @@
    "ref": "str/pad-start",
    "title": "nc.str.padStart",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Str.js#L769",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Str.js#L771",
    "overloads": [
     {
      "code": [
@@ -14529,7 +14538,7 @@
    "ref": "str/pad-end",
    "title": "nc.str.padEnd",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Str.js#L785",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Str.js#L787",
    "overloads": [
     {
      "code": [
@@ -14586,7 +14595,7 @@
    "ref": "str/center",
    "title": "nc.str.center",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Str.js#L801",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Str.js#L803",
    "overloads": [
     {
      "code": [
@@ -14643,7 +14652,7 @@
    "ref": "str/indent",
    "title": "nc.str.indent",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Str.js#L820",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Str.js#L822",
    "overloads": [
     {
      "code": [
@@ -14693,7 +14702,7 @@
    "ref": "str/dedent",
    "title": "nc.str.dedent",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Str.js#L842",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Str.js#L844",
    "overloads": [
     {
      "code": [
@@ -14741,7 +14750,7 @@
    "ref": "str/wrap",
    "title": "nc.str.wrap",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Str.js#L875",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Str.js#L877",
    "overloads": [
     {
      "code": [
@@ -14805,7 +14814,7 @@
    "ref": "str/reverse",
    "title": "nc.str.reverse",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Str.js#L927",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Str.js#L929",
    "overloads": [
     {
      "code": [
@@ -14844,7 +14853,7 @@
    "ref": "str/mask",
    "title": "nc.str.mask",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Str.js#L945",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Str.js#L947",
    "overloads": [
     {
      "code": [
@@ -14904,7 +14913,7 @@
    "ref": "str/initials",
    "title": "nc.str.initials",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Str.js#L972",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Str.js#L974",
    "overloads": [
     {
      "code": [
@@ -14954,7 +14963,7 @@
    "ref": "str/plural",
    "title": "nc.str.plural",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Str.js#L994",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Str.js#L996",
    "overloads": [
     {
      "code": [
@@ -15034,7 +15043,7 @@
    "ref": "str/template",
    "title": "nc.str.template",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Str.js#L1019",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Str.js#L1021",
    "overloads": [
     {
      "code": [
@@ -15117,7 +15126,7 @@
    "ref": "str/ensure-prefix",
    "title": "nc.str.ensurePrefix",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Str.js#L1059",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Str.js#L1061",
    "overloads": [
     {
      "code": [
@@ -15164,7 +15173,7 @@
    "ref": "str/ensure-suffix",
    "title": "nc.str.ensureSuffix",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Str.js#L1074",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Str.js#L1076",
    "overloads": [
     {
      "code": [
@@ -15211,7 +15220,7 @@
    "ref": "str/remove-prefix",
    "title": "nc.str.removePrefix",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Str.js#L1089",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Str.js#L1091",
    "overloads": [
     {
      "code": [
@@ -15258,7 +15267,7 @@
    "ref": "str/remove-suffix",
    "title": "nc.str.removeSuffix",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Str.js#L1104",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Str.js#L1106",
    "overloads": [
     {
      "code": [
@@ -15305,7 +15314,7 @@
    "ref": "str/compare",
    "title": "nc.str.compare",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Str.js#L1122",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Str.js#L1124",
    "overloads": [
     {
      "code": [
@@ -15374,7 +15383,7 @@
    "ref": "str/levenshtein",
    "title": "nc.str.levenshtein",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Str.js#L1144",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Str.js#L1146",
    "overloads": [
     {
      "code": [
@@ -15442,7 +15451,7 @@
    "ref": "str/similarity",
    "title": "nc.str.similarity",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Str.js#L1161",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Str.js#L1163",
    "overloads": [
     {
      "code": [
@@ -15489,7 +15498,7 @@
    "ref": "str/closest",
    "title": "nc.str.closest",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Str.js#L1184",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Str.js#L1186",
    "overloads": [
     {
      "code": [
@@ -15558,7 +15567,7 @@
    "ref": "str/random",
    "title": "nc.str.random",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Str.js#L1221",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Str.js#L1223",
    "overloads": [
     {
      "code": [
@@ -31342,7 +31351,7 @@
    "ref": "func/once",
    "title": "nc.func.once",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Func.js#L224",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Func.js#L226",
    "overloads": [
     {
      "code": [
@@ -31381,7 +31390,7 @@
    "ref": "func/memoize",
    "title": "nc.func.memoize",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Func.js#L254",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Func.js#L256",
    "overloads": [
     {
      "code": [
@@ -31478,7 +31487,7 @@
    "ref": "func/delay",
    "title": "nc.func.delay",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Func.js#L312",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Func.js#L314",
    "overloads": [
     {
      "code": [
@@ -31601,7 +31610,7 @@
    "ref": "func/attempt",
    "title": "nc.func.attempt",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Func.js#L328",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Func.js#L330",
    "overloads": [
     {
      "code": [
@@ -31712,7 +31721,7 @@
    "ref": "func/promisify",
    "title": "nc.func.promisify",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Func.js#L346",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Func.js#L348",
    "overloads": [
     {
      "code": [
@@ -31770,7 +31779,7 @@
    "ref": "func/batch",
    "title": "nc.func.batch",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Func.js#L590",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Func.js#L592",
    "overloads": [
     {
      "code": [
@@ -31954,7 +31963,7 @@
    "ref": "func/dedupe",
    "title": "nc.func.dedupe",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Func.js#L651",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Func.js#L653",
    "overloads": [
     {
      "code": [
@@ -32093,7 +32102,7 @@
    "ref": "func/pipe",
    "title": "nc.func.pipe",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Func.js#L454",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Func.js#L456",
    "overloads": [
     {
      "code": [
@@ -32397,7 +32406,7 @@
    "ref": "func/pipe-async",
    "title": "nc.func.pipeAsync",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Func.js#L562",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Func.js#L564",
    "overloads": [
     {
      "code": [
@@ -32791,7 +32800,7 @@
    "ref": "func/compose",
    "title": "nc.func.compose",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Func.js#L503",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Func.js#L505",
    "overloads": [
     {
      "code": [
@@ -32903,7 +32912,7 @@
    "ref": "func/curry",
    "title": "nc.func.curry",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Func.js#L683",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Func.js#L685",
    "overloads": [
     {
      "code": [
@@ -32953,7 +32962,7 @@
    "ref": "func/partial",
    "title": "nc.func.partial",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Func.js#L703",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Func.js#L705",
    "overloads": [
     {
      "code": [
@@ -33001,7 +33010,7 @@
    "ref": "func/negate",
    "title": "nc.func.negate",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Func.js#L717",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Func.js#L719",
    "overloads": [
     {
      "code": [
@@ -33040,7 +33049,7 @@
    "ref": "func/after",
    "title": "nc.func.after",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Func.js#L733",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Func.js#L735",
    "overloads": [
     {
      "code": [
@@ -33123,7 +33132,7 @@
    "ref": "func/before",
    "title": "nc.func.before",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Func.js#L750",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Func.js#L752",
    "overloads": [
     {
      "code": [
@@ -33206,7 +33215,7 @@
    "ref": "func/noop",
    "title": "nc.func.noop",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Func.js#L766",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Func.js#L768",
    "overloads": [
     {
      "code": [
@@ -33243,7 +33252,7 @@
    "ref": "func/identity",
    "title": "nc.func.identity",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Func.js#L778",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Func.js#L780",
    "overloads": [
     {
      "code": [
@@ -34363,7 +34372,7 @@
    "ref": "async/deferred",
    "title": "nc.async.deferred",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Async.js#L923",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Async.js#L931",
    "overloads": [
     {
      "code": [
@@ -34407,7 +34416,7 @@
    "ref": "async/settle",
    "title": "nc.async.settle",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Async.js#L958",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Async.js#L966",
    "overloads": [
     {
      "code": [
@@ -34497,7 +34506,7 @@
    "ref": "async/props",
    "title": "nc.async.props",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Async.js#L977",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Async.js#L985",
    "overloads": [
     {
      "code": [
@@ -34569,7 +34578,7 @@
    "ref": "async/poll",
    "title": "nc.async.poll",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Async.js#L997",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Async.js#L1005",
    "overloads": [
     {
      "code": [
@@ -34702,7 +34711,7 @@
    "ref": "async/abortable",
    "title": "nc.async.abortable",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Async.js#L1033",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Async.js#L1052",
    "overloads": [
     {
      "code": [
@@ -35028,7 +35037,7 @@
    "ref": "async/to",
    "title": "nc.async.to",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Async.js#L1058",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Async.js#L1081",
    "overloads": [
     {
      "code": [
@@ -35101,7 +35110,7 @@
    "ref": "async/when",
    "title": "nc.async.when",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Async.js#L1083",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Async.js#L1106",
    "overloads": [
     {
      "code": [
@@ -37827,7 +37836,7 @@
    "owner": "emitter/emitter",
    "title": "events.onAny",
    "kind": "method",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Emitter.js#L163",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Emitter.js#L167",
    "overloads": [
     {
      "code": [
@@ -37868,7 +37877,7 @@
    "owner": "emitter/emitter",
    "title": "events.off",
    "kind": "method",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Emitter.js#L145",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Emitter.js#L149",
    "overloads": [
     {
      "code": [
@@ -37915,7 +37924,7 @@
    "owner": "emitter/emitter",
    "title": "events.emit",
    "kind": "method",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Emitter.js#L196",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Emitter.js#L200",
    "overloads": [
     {
      "code": [
@@ -37965,7 +37974,7 @@
    "owner": "emitter/emitter",
    "title": "events.emitAsync",
    "kind": "method",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Emitter.js#L216",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Emitter.js#L220",
    "overloads": [
     {
      "code": [
@@ -38029,7 +38038,7 @@
    "owner": "emitter/emitter",
    "title": "events.waitFor",
    "kind": "method",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Emitter.js#L238",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Emitter.js#L242",
    "overloads": [
     {
      "code": [
@@ -38130,7 +38139,7 @@
    "owner": "emitter/emitter",
    "title": "events.iterate",
    "kind": "method",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Emitter.js#L282",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Emitter.js#L286",
    "overloads": [
     {
      "code": [
@@ -38212,7 +38221,7 @@
    "owner": "emitter/emitter",
    "title": "events.listenerCount",
    "kind": "method",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Emitter.js#L327",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Emitter.js#L331",
    "overloads": [
     {
      "code": [
@@ -38250,7 +38259,7 @@
    "owner": "emitter/emitter",
    "title": "events.listeners",
    "kind": "method",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Emitter.js#L342",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Emitter.js#L346",
    "overloads": [
     {
      "code": [
@@ -38287,7 +38296,7 @@
    "owner": "emitter/emitter",
    "title": "events.eventNames",
    "kind": "method",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Emitter.js#L351",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Emitter.js#L355",
    "overloads": [
     {
      "code": [
@@ -38314,7 +38323,7 @@
    "owner": "emitter/emitter",
    "title": "events.clear",
    "kind": "method",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Emitter.js#L361",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Emitter.js#L365",
    "overloads": [
     {
      "code": [
@@ -38721,7 +38730,7 @@
    "owner": "quota/quota",
    "title": "quota.reset",
    "kind": "method",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Quota.js#L129",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Quota.js#L130",
    "overloads": [
     {
      "code": [
@@ -38774,7 +38783,7 @@
    "owner": "quota/quota",
    "title": "quota.size",
    "kind": "property",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Quota.js#L134",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Quota.js#L135",
    "code": [
     [
      "size: number"
@@ -38983,7 +38992,7 @@
    "owner": "circuit/circuit",
    "title": "new nc.circuit.Circuit()",
    "kind": "constructor",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Circuit.js#L79",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Circuit.js#L83",
    "overloads": [
     {
      "code": [
@@ -39054,7 +39063,7 @@
    "owner": "circuit/circuit",
    "title": "circuit.status",
    "kind": "property",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Circuit.js#L107",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Circuit.js#L111",
    "code": [
     [
      "status: "
@@ -39076,7 +39085,7 @@
    "owner": "circuit/circuit",
    "title": "circuit.execute",
    "kind": "method",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Circuit.js#L130",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Circuit.js#L136",
    "overloads": [
     {
      "code": [
@@ -39149,7 +39158,7 @@
      ]
     }
    ],
-   "text": "Runs `fn` through the circuit and returns what it returns. While the\ncircuit is open, rejects with a `CircuitOpenError` without calling `fn`.\nAn error of `fn` is always thrown back to you, after being counted as a\nfailure (unless `isFailure` says otherwise).",
+   "text": "Runs `fn` through the circuit and returns what it returns. While the\ncircuit is open, rejects with a `CircuitOpenError` without calling `fn`.\nSo do the calls made while a trial is running; a trial that has not\nanswered after `resetTimeout` no longer holds them back.\nAn error of `fn` is always thrown back to you, after being counted as a\nfailure (unless `isFailure` says otherwise).",
    "examples": [
     "try {\n  return await payments.execute(() => api.charge(card, amount));\n} catch (error) {\n  if (error instanceof nc.errors.CircuitOpenError) return \"Payments are down, try again in a minute\";\n  throw error;\n}"
    ]
@@ -39243,7 +39252,7 @@
    "kind": "type",
    "title": "CircuitStatus",
    "source": "https://github.com/ix-xs/node-comfort/blob/main/src/CircuitNamespace.js",
-   "text": "The state of a circuit: `\"closed\"` lets every call through, `\"open\"`\nrejects them, `\"half-open\"` lets calls through to see whether the service\nis back.",
+   "text": "The state of a circuit: `\"closed\"` lets every call through, `\"open\"`\nrejects them, `\"half-open\"` lets one trial call through at a time to see\nwhether the service is back, and rejects the others.",
    "code": [
     [
      "type CircuitStatus = \"closed\" | \"open\" | \"half-open\""
@@ -53236,7 +53245,7 @@
    "ref": "cli/progress",
    "title": "nc.cli.progress",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Cli.js#L672",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Cli.js#L676",
    "overloads": [
     {
      "code": [
@@ -53296,7 +53305,7 @@
    "ref": "cli/prompt",
    "title": "nc.cli.prompt",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Cli.js#L879",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Cli.js#L885",
    "overloads": [
     {
      "code": [
@@ -53385,7 +53394,7 @@
    "ref": "cli/password",
    "title": "nc.cli.password",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Cli.js#L904",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Cli.js#L910",
    "overloads": [
     {
      "code": [
@@ -53521,7 +53530,7 @@
    "ref": "cli/confirm",
    "title": "nc.cli.confirm",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Cli.js#L982",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Cli.js#L988",
    "overloads": [
     {
      "code": [
@@ -53596,7 +53605,7 @@
    "ref": "cli/select",
    "title": "nc.cli.select",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Cli.js#L1146",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Cli.js#L1152",
    "overloads": [
     {
      "code": [
@@ -53697,7 +53706,7 @@
    "ref": "cli/multiselect",
    "title": "nc.cli.multiselect",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Cli.js#L1177",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Cli.js#L1183",
    "overloads": [
     {
      "code": [
@@ -53799,7 +53808,7 @@
    "ref": "cli/args",
    "title": "nc.cli.args",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Cli.js#L1245",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Cli.js#L1251",
    "overloads": [
     {
      "code": [
@@ -53884,7 +53893,7 @@
    "ref": "cli/is-interactive",
    "title": "nc.cli.isInteractive",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Cli.js#L1374",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Cli.js#L1380",
    "overloads": [
     {
      "code": [
@@ -53913,7 +53922,7 @@
    "ref": "cli/size",
    "title": "nc.cli.size",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Cli.js#L1383",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Cli.js#L1389",
    "overloads": [
     {
      "code": [
@@ -53939,7 +53948,7 @@
    "ref": "cli/clear",
    "title": "nc.cli.clear",
    "kind": "function",
-   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Cli.js#L1394",
+   "source": "https://github.com/ix-xs/node-comfort/blob/main/src/Cli.js#L1400",
    "overloads": [
     {
      "code": [

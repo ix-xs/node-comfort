@@ -64,6 +64,12 @@ describe("quota", () => {
     assert.deepEqual(quota.consume("a", 0), { allowed: true, remaining: 1, resetMs: 1000 });
     assert.deepEqual(quota.consume("a", 0), { allowed: true, remaining: 1, resetMs: 1000 });
     assert.throws(() => quota.consume("a", -1), RangeError);
+    // a read, like a refused hit, doesn't start the window of a new key
+    assert.deepEqual(quota.consume("b", 0), { allowed: true, remaining: 2, resetMs: 1000 });
+    assert.deepEqual(quota.consume("b", 3), { allowed: false, remaining: 2, resetMs: 1000 });
+    assert.equal(quota.size, 1);
+    mock.timers.tick(900);
+    assert.deepEqual(quota.consume("b"), { allowed: true, remaining: 1, resetMs: 1000 });
     assert.throws(() => quota.consume("a", NaN), TypeError);
   });
 
@@ -215,6 +221,72 @@ describe("circuit", () => {
     assert.equal(circuit.status, "half-open");
     await circuit.execute(ok);
     assert.equal(circuit.status, "closed");
+  });
+
+  it("lets one trial through at a time while half-open", async () => {
+    const circuit = nc.circuit.create({ failureThreshold: 1, resetTimeout: 100 });
+    await assert.rejects(circuit.execute(boom));
+    mock.timers.tick(100);
+    let reached = 0;
+    const gate = Promise.withResolvers();
+    const trial = circuit.execute(() => {
+      reached++;
+      return gate.promise;
+    });
+    const others = await Promise.allSettled(Array.from({ length: 20 }, () => circuit.execute(() => reached++)));
+    assert.equal(reached, 1);
+    assert.ok(others.every((other) => other.status === "rejected" && other.reason instanceof CircuitOpenError));
+    gate.resolve("back");
+    assert.equal(await trial, "back");
+    assert.equal(circuit.status, "closed");
+    assert.equal(await circuit.execute(ok), "ok");
+  });
+
+  it("a trial that never answers doesn't hold the circuit for ever", async () => {
+    const circuit = nc.circuit.create({ failureThreshold: 1, resetTimeout: 100 });
+    await assert.rejects(circuit.execute(boom));
+    mock.timers.tick(100);
+    void circuit.execute(() => new Promise(() => {}));
+    mock.timers.tick(99);
+    await assert.rejects(circuit.execute(ok), CircuitOpenError);
+    mock.timers.tick(1);
+    assert.equal(await circuit.execute(ok), "ok");
+    assert.equal(circuit.status, "closed");
+  });
+
+  it("an error that is not a failure frees the trial", async () => {
+    const circuit = nc.circuit.create({ failureThreshold: 1, resetTimeout: 100, isFailure: (error) => /** @type {Error} */ (error).message === "boom" });
+    await assert.rejects(circuit.execute(boom));
+    mock.timers.tick(100);
+    await assert.rejects(circuit.execute(() => Promise.reject(new Error("not found"))), { message: "not found" });
+    assert.equal(circuit.status, "half-open");
+    assert.equal(await circuit.execute(ok), "ok");
+    assert.equal(circuit.status, "closed");
+  });
+
+  it("ignores the outcome of calls started before the circuit opened", async () => {
+    const opened = [];
+    const circuit = nc.circuit.create({ failureThreshold: 1, resetTimeout: 100, onOpen: () => opened.push(Date.now()) });
+    const success = Promise.withResolvers();
+    const failure = Promise.withResolvers();
+    const lateSuccess = circuit.execute(() => success.promise);
+    const lateFailure = circuit.execute(() => failure.promise);
+    await assert.rejects(circuit.execute(boom));
+    // a late failure doesn't start the pause again
+    mock.timers.tick(90);
+    failure.reject(new Error("late"));
+    await assert.rejects(lateFailure, { message: "late" });
+    assert.equal(opened.length, 1);
+    mock.timers.tick(10);
+    // a late success doesn't stand in for the trial
+    const gate = Promise.withResolvers();
+    const trial = circuit.execute(() => gate.promise);
+    success.resolve("late");
+    assert.equal(await lateSuccess, "late");
+    assert.equal(circuit.status, "half-open");
+    gate.reject(new Error("still down"));
+    await assert.rejects(trial, { message: "still down" });
+    assert.equal(circuit.status, "open");
   });
 
   it("isFailure decides which errors count", async () => {

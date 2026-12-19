@@ -70,7 +70,7 @@ const { deprecate } = require("./internal/deprecate.js");
 /**
  * Options for `create()` and `configure()`.
  * @typedef {object} LoggerOptions
- * @property {LogLevel} [level] Hide messages below this level. Defaults to `LOG_LEVEL`, else `"info"`.
+ * @property {LogLevel} [level] Hide messages below this level. Defaults to `LOG_LEVEL`, else `"info"`, also when the level is unknown.
  * @property {string} [scope] Shown before each message, like `[db]`. Child loggers extend it (`db:pool`).
  * @property {boolean | string} [timestamp] `true` shows `[HH:mm:ss]`, `false` hides it, a string is a `time.format` pattern. Defaults to `true`.
  * @property {"pretty" | "json"} [format] `"json"` writes one object per line, for log collectors. Defaults to `LOG_FORMAT`, else `"pretty"`.
@@ -448,7 +448,7 @@ const _two = (n) => (n < 10 ? `0${n}` : String(n));
 /**
  * What a message looks like on one output: its colors, and the parts that
  * are the same on every line, styled once.
- * @typedef {{ palette: import("./Color").ColorModule, colors: boolean, labels: Record<string, string>, scope: string, stamp: string, stampAt: number, stampWidth: number }} _Face
+ * @typedef {{ palette: import("./Color").ColorModule, colors: boolean, labels: Record<string, string>, scope: string, stamp: string, stampAt: number, stampZone: string | undefined, stampLocale: string | undefined, stampWidth: number }} _Face
  */
 
 /**
@@ -457,7 +457,8 @@ const _two = (n) => (n < 10 ? `0${n}` : String(n));
  */
 const _create = (options) => {
   const settings = {
-    level: options.level ?? _defaultLevel(),
+    // an unknown one, like LOG_LEVEL, gives way to the default: it would hide everything, errors included
+    level: options.level !== undefined && Object.hasOwn(LEVELS, options.level) ? options.level : _defaultLevel(),
     scope: options.scope,
     timestamp: options.timestamp ?? true,
     format: options.format ?? (process.env.LOG_FORMAT === "json" ? "json" : "pretty"),
@@ -528,21 +529,27 @@ const _create = (options) => {
     let face = faces[which];
     if (face) return face;
     const palette = paletteOf(which);
-    face = { palette, colors: palette.level > 0, labels: {}, scope: settings.scope ? palette.magenta(`[${_safe(settings.scope, false)}]`) : "", stamp: "", stampAt: -1, stampWidth: 0 };
+    face = { palette, colors: palette.level > 0, labels: {}, scope: settings.scope ? palette.magenta(`[${_safe(settings.scope, false)}]`) : "", stamp: "", stampAt: -1, stampZone: undefined, stampLocale: undefined, stampWidth: 0 };
     for (const kind of Object.keys(BADGES)) face.labels[kind] = BADGES[kind].label ? _style(palette, BADGES[kind].style.split(" "), BADGES[kind].label) : "";
     faces[which] = face;
     return face;
   };
 
+  // a pattern with milliseconds, like "HH:mm:ss.SSS"
+  const precise = typeof settings.timestamp === "string" && settings.timestamp.includes("S");
+
   /**
-   * The timestamp, written again only when the second changes.
+   * The timestamp, written again only when it changes: each second, or each
+   * millisecond if the pattern shows them.
    * @param {_Face} face
    * @param {Date} now
    */
   const stampOf = (face, now) => {
-    const second = Math.floor(now.getTime() / 1000);
-    if (second === face.stampAt) return;
-    face.stampAt = second;
+    const at = precise ? now.getTime() : Math.floor(now.getTime() / 1000);
+    if (at === face.stampAt && face.stampZone === _config.timeZone && face.stampLocale === _config.locale) return;
+    face.stampAt = at;
+    face.stampZone = _config.timeZone;
+    face.stampLocale = _config.locale;
     // A pattern, or a time zone set with config.set(), needs the real formatter.
     const text = typeof settings.timestamp === "string" || _config.timeZone !== undefined
       ? require("./Time.js").format(now, typeof settings.timestamp === "string" ? settings.timestamp : "HH:mm:ss")

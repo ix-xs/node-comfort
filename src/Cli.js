@@ -632,7 +632,11 @@ function spinner(text = "", options = {}) {
  */
 async function spin(text, task, options = {}) {
   const signal = options.signal;
-  if (signal?.aborted) throw _aborted(signal);
+  if (signal?.aborted) {
+    // nobody will wait for this promise: its own error must not stop the process
+    if (typeof task !== "function") Promise.resolve(task).catch(() => {});
+    throw _aborted(signal);
+  }
   const current = spinner(text, options).start();
   try {
     const work = typeof task === "function" ? task(current) : task;
@@ -774,7 +778,9 @@ const _inputClosed = () => new AbortError("Input closed before an answer was giv
 const _untilAbort = (promise, signal) =>
   new Promise((resolve, reject) => {
     const onAbort = () => reject(_aborted(signal));
-    signal.addEventListener("abort", onAbort, { once: true });
+    // the work itself may have aborted it already
+    if (signal.aborted) onAbort();
+    else signal.addEventListener("abort", onAbort, { once: true });
     promise.then(resolve, reject).finally(() => signal.removeEventListener("abort", onAbort));
   });
 

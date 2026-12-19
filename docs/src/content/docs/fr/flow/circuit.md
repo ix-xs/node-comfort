@@ -36,9 +36,9 @@ Un disjoncteur décide si un appel peut s'exécuter, d'après les échecs qui l'
 | --- | --- | --- |
 | `"closed"` (fermé) | Exécute `fn` | `"open"` après `failureThreshold` échecs de suite. Un succès remet le compte à zéro |
 | `"open"` (ouvert) | Rejette avec une `CircuitOpenError`, sans exécuter `fn` | `"half-open"` au premier appel après `resetTimeout` |
-| `"half-open"` (semi-ouvert) | Exécute `fn` | `"closed"` après `successThreshold` succès, de nouveau `"open"` sur un échec |
+| `"half-open"` (semi-ouvert) | Exécute `fn`, un appel à la fois : l'essai. Rejette les autres avec une `CircuitOpenError` | `"closed"` après `successThreshold` succès, de nouveau `"open"` sur un échec |
 
-`status` reste `"open"` jusqu'à ce qu'un appel arrive après `resetTimeout` : l'essai, c'est cet appel. Une nouvelle ouverture relance la pause.
+`status` reste `"open"` jusqu'à ce qu'un appel arrive après `resetTimeout` : l'essai, c'est cet appel. Une nouvelle ouverture relance la pause. Un essai sans réponse après `resetTimeout` ne retient plus les autres. Les appels partis avant l'ouverture renvoient toujours leur résultat, mais ne comptent pas.
 
 ```js
 const search = circuit.create({ failureThreshold: 2, resetTimeout: "10s" });

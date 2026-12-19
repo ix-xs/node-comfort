@@ -4,6 +4,46 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [3.1.1] - 2026-12-19
+
+Bug fixes, some of which could lose files: update if you use `fs.copy()` or `fs.move()` on folders that
+hold links. Nothing to change in your code.
+
+### Fixed
+
+- **fs**: `copy()`, and `move()` with a `filter`, could delete files of the source when the destination held a
+  link back into it, like a workspace package linked in `node_modules`. They now return `false` and leave
+  the source as it was. The deprecated `copyFilesIn()`, `moveFilesIn()`, `copyFoldersIn()`, `moveFoldersIn()`,
+  `copyFolder()` and `moveFolder()` skip or refuse these folders too.
+- **fs**: the deprecated `copyFolder()` and `moveFolder()` with `force` deleted everything when the destination
+  was a parent of the source. They now return `false`.
+- **fs**: `move()` with a `filter`, or to another drive, deleted the links it had not been able to copy. With a
+  `filter` they stay in the source; to another drive, the move fails and everything stays in place.
+- **fs**: `write()` failed for file names longer than 233 characters, `move()` to an existing folder written
+  with a trailing separator and an absolute path, and `copy()` of a folder that is itself a Windows junction.
+- **fs**: `glob()` returned a file twice when absolute patterns overlapped, and ignored absolute patterns in
+  `ignore`.
+- **json**: with `comments: true`, `json.parse()` and `fs.readJSON()` removed commas inside strings, like in
+  `"[a-z,]"`.
+- **circuit**: while half-open, every call went through instead of one trial at a time. The others now reject
+  with a `CircuitOpenError`, until the trial answers or `resetTimeout` has passed. Calls started before the
+  circuit opened no longer close it, or keep it open longer.
+- **quota**: `consume(key, 0)` and a refused hit no longer start the window of a new key.
+- **async**: `poll()` ignored its `timeout` and its `signal` while a try was pending.
+- **async**, **cli**: `abortable()`, `series()` and `cli.spin()` with an aborted signal left the error of the promise
+  unhandled, which stops the process. `cli.spin()` never ended when the task itself aborted the signal.
+- **async**: `when()` and `rateLimit()` with durations over 24.8 days fired at once or in a loop; `when()` could
+  emit `"error"` after `stop()`.
+- **async**: `mutex().isLocked` is `true` as soon as a task asks for the lock, and releasing twice no longer marks
+  the next holder's lock as free.
+- **logger**: milliseconds in a `timestamp` pattern were frozen for a second, and a time zone set with
+  `config.set()` waited for the next one. A logger created with an unknown `level` hid every message, `fatal`
+  included: it now uses the default level.
+- **emitter**: a `once()` listener could run twice when emits overlapped.
+- **func**: `throttle()` lost a call made from inside the throttled function.
+- **is**: `list.filter(nc.is.ip)` rejected everything.
+- **str**: `count()` never ended when given a number to look for.
+
 ## [3.1.0] - 2026-11-19
 
 ### Added
